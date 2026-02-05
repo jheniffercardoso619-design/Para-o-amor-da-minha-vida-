@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Legado de Amor ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-base: #f7f1e3; /* Pergaminho claro */
+            --cor-secundaria: #d4a373; /* Ouro envelhecido */
+            --cor-texto: #4a3a2a; /* Marrom escuro */
+            --cor-acento: #8b0000; /* Vinho / Veludo */
+        }
+
+        body {
+            margin: 0;
+            background-color: #0d0d0d;
+            font-family: 'Lora', serif;
+            color: var(--cor-texto);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animação de Entrada */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.95) 80%, rgba(0,0,0,1) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOutOverlay 4s forwards;
+            animation-delay: 2s;
+            opacity: 1;
+        }
+
+        .intro-text {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: var(--cor-secundaria);
+            text-shadow: 0 0 15px var(--cor-secundaria), 0 0 5px rgba(255,255,255,0.8);
+            animation: fadeInText 2s ease-in-out;
+            opacity: 0;
+            animation-delay: 0.5s;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOutOverlay {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* Seção da Capa Principal */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://i.postimg.cc/vgcJc5gT/IMG-20260117-201844-244.webp') no-repeat center center/cover fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+            border-bottom: 5px double var(--cor-secundaria);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            letter-spacing: 2px;
+            margin-top: 0;
+        }
+
+        /* Layout do Livro */
+        .book-layout {
+            max-width: 900px;
+            margin: -80px auto 60px;
+            background: var(--cor-base);
+            border: 15px solid transparent;
+            border-image: url('https://i.ibb.co/hL4g6jC/border-gold-fantasy.png') 30 round; /* Borda de fantasia dourada */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.5rem;
+            color: var(--cor-acento);
+            text-align: center;
+            margin: 50px 0 30px;
+            border-bottom: 1px dashed var(--cor-secundaria);
+            padding-bottom: 10px;
+        }
+
+        .story-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 30px;
+            color: var(--cor-texto);
+        }
+
+        .story-text::first-letter {
+            float: left;
+            font-size: 4rem;
+            line-height: 0.8;
+            padding: 8px 8px 0 0;
+            color: var(--cor-secundaria);
+            font-family: 'Cinzel Decorative';
+        }
+
+        /* Contagem de Dias */
+        .countdown-box {
+            text-align: center;
+            background-color: var(--cor-secundaria);
+            color: white;
+            padding: 20px;
+            margin: 40px auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+        .countdown-box span { font-size: 2rem; font-weight: bold; }
+
+        /* Carrossel de Fotos */
+        .carousel-container {
+            position: relative;
+            max-width: 100%;
+            margin: 40px auto;
+            overflow: hidden;
+            border: 8px double var(--cor-secundaria);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background-color: #222; /* Fundo escuro para a galeria */
+        }
+
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        .carousel-btn.prev { left: 0; }
+        .carousel-btn.next { right: 0; }
+
+        /* Cartas Seladas (Mensagens) */
+        .sealed-letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+
+        .letter-item {
+            background-color: var(--cor-base);
+            border: 2px solid var(--cor-secundaria);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .letter-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--cor-acento);
+            margin-bottom: 15px;
+        }
+
+        .letter-content {
+            display: none;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--cor-texto);
+            margin-top: 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Música Spotify */
+        .spotify-widget {
+            margin-top: 60px;
+            border: 3px double var(--cor-secundaria);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Efeitos Mágicos (Corações de Luz) */
+        .magic-light {
+            position: fixed;
+            pointer-events: none;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, var(--cor-secundaria) 20%, transparent 80%);
+            border-radius: 50%;
+            opacity: 0.8;
+            transform: translate(-50%, -50%);
+            animation: pulseFade 1.5s forwards;
+            z-index: 999;
+        }
+
+        .magic-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            color: var(--cor-acento); /* Corações vermelhos profundos */
+            transform: translate(-50%, -50%);
+            animation: floatUpAndFade 2s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes pulseFade {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        @keyframes floatUpAndFade {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body onmousemove="createMagicEffect(event)" onclick="createMagicHeart(event)">
+
+    <div class="intro-overlay">
+        <h2 class="intro-text">Um Legado de Amor...</h2>
+    </div>
+
+    <header class="hero-section">
+        <h1>Nosso Legado</h1>
+        <p>A História de Dheniffer & Flavio</p>
+        <p style="font-size: 1.1rem; margin-top: 15px;">Para o melhor namorado do mundo.</p>
+    </header>
+
+    <main class="book-layout">
+        <p class="dedicatoria-topo">Este livro é um pedaço do meu coração, dedicado a você.</p>
+
+        <section>
+            <h2 class="section-title">O Livro do Destino</h2>
+            <p class="story-text">
+                No vasto tapeçaria do tempo, nossos fios se entrelaçaram em um desenho que só poderia ser obra do destino. Desde o primeiro olhar, soube que você era a melodia que faltava em minha canção. Você chegou e, como um feitiço gentil, transformou meu mundo em um palco onde nosso amor é a mais bela das peças. Cada dia ao seu lado é uma página dourada que guardo com carinho eterno.
+            </p>
+        </section>
+
+        <div class="countdown-box">
+            Estamos juntos há: <span id="days-together"></span> dias! ✨
+        </div>
+
+        <section>
+            <h2 class="section-title">Galeria de Memórias</h2>
+            <div class="carousel-container">
+                <div class="carousel-slide">
+                    <img src="https://i.postimg.cc/jwLpLywT/IMG-20260117-WA0493-2.jpg" alt="Memória 1">
+                    <img src="https://i.postimg.cc/k47tXm9k/IMG-20240409-WA0001.jpg" alt="Memória 2">
+                    <img src="https://i.postimg.cc/QxT65n8X/IMG-20240409-WA0003.jpg" alt="Memória 3">
+                    <img src="https://i.postimg.cc/1Xg79T3d/IMG-20240409-WA0004.jpg" alt="Memória 4">
+                </div>
+                <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+            <p class="story-text" style="text-align: center;">
+                Cada imagem, um tesouro; cada momento, uma eternidade. Que nossa coleção de lembranças continue a crescer, mais linda a cada dia que passa.
+            </p>
+        </section>
+
+        <section class="sealed-letters-grid">
+            <h2 class="section-title" style="grid-column: 1 / -1;">Mensagens Seladas do Coração</h2>
+            
+            <div class="letter-item" onclick="toggleLetter(this)">
+                <h3 class="letter-title">Quando a Sombra Chegar...</h3>
+                <div class="letter-content">
+                    Meu amor, em seus dias mais cinzentos, lembre-se que meu amor por você é um sol que nunca se põe. Você é a pessoa mais forte e incrível que conheço. Segure minha mão, e juntos afastaremos qualquer escuridão. ✨
+                </div>
+            </div>
+
+            <div class="letter-item" onclick="toggleLetter(this)">
+                <h3 class="letter-title">Se a Saudade Bater Forte...</h3>
+                <div class="letter-content">
+                    A distância é apenas um mapa para a próxima vez que nos encontrarmos. Sinta meu abraço no vento e meu beijo na brisa. Meu coração está sempre com você, não importa onde esteja. Logo estaremos juntos. 🫂
+                </div>
+            </div>
+
+            <div class="letter-item" onclick="toggleLetter(this)">
+                <h3 class="letter-title">Quando o Cansaço Dominar...</h3>
+                <div class="letter-content">
+                    Você é a minha inspiração, um guerreiro incansável. Mas até os heróis precisam descansar. Deixe o mundo lá fora e encontre repouso no meu carinho. Você merece toda a paz e a tranquilidade do universo. 😴
+                </div>
+            </div>
+        </section>
+
+        <div class="spotify-widget">
+            <iframe style="border-radius:12px" src="http://googleusercontent.com/spotify.com/5" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <footer style="text-align: center; margin-top: 80px; padding-top: 30px; border-top: 1px dashed var(--cor-secundaria);">
+            <p style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--cor-acento);">Nosso Final Feliz É Apenas o Começo...</p>
+            <p style="font-size: 1rem; color: #777;">Com todo o meu amor, Dheniffer.</p>
+        </footer>
+    </main>
+
+    <script>
+        // --- Contagem de Dias ---
+        const startDate = new Date('2023-01-01'); // <--- COLOQUE AQUI A DATA DE INÍCIO DO NAMORO (ANO, MÊS, DIA)
+        const today = new Date();
+        const diffTime = Math.abs(today - startDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        document.getElementById('days-together').innerText = diffDays;
+
+        // --- Carrossel de Fotos ---
+        let slideIndex = 0;
+        const slides = document.querySelector('.carousel-slide');
+        const images = document.querySelectorAll('.carousel-slide img');
+        const totalImages = images.length;
+
+        function moveSlide(n) {
+            slideIndex += n;
+            if (slideIndex >= totalImages) { slideIndex = 0; }
+            if (slideIndex < 0) { slideIndex = totalImages - 1; }
+            slides.style.transform = `translateX(${-slideIndex * 100}%)`;
+        }
+        setInterval(() => moveSlide(1), 5000); // Muda de foto a cada 5 segundos
+
+        // --- Cartas Seladas ---
+        function toggleLetter(item) {
+            const content = item.querySelector('.letter-content');
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+            } else {
+                // Esconde todas as outras antes de mostrar a atual
+                document.querySelectorAll('.letter-content').forEach(c => c.style.display = 'none');
+                content.style.display = 'block';
+            }
+        }
+
+        // --- Efeitos Mágicos (Luz e Corações) ---
+        function createMagicEffect(e) {
+            const light = document.createElement("div");
+            light.className = "magic-light";
+            light.style.left = e.pageX + "px";
+            light.style.top = e.pageY + "px";
+            document.body.appendChild(light);
+            setTimeout(() => light.remove(), 1500);
+        }
+
+        function createMagicHeart(e) {
+            const heart = document.createElement("div");
+            heart.innerHTML = "❤️"; // ou "✨" ou "💖"
+            heart.className = "magic-heart";
+            heart.style.left = e.pageX + "px";
+            heart.style.top = e.pageY + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        // --- Animação de Entrada Overlay ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.querySelector('.intro-overlay');
+            overlay.addEventListener('animationend', () => {
+                overlay.style.display = 'none';
+            });
+        });
+
+    </script>
+</body>
+  </html>
+  
